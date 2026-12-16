@@ -47,7 +47,7 @@ AVISO_LONGO=""  # CTA é só o inema.club (Nei, 11/10/2026): nada de mandar para
 INSTR_L=""
 case "$MODO" in
   diario)  DE=$(d -2); ATE=$(d -1); MAXV=10  # 1 por canal (resumo dos dez, Nei 13/10/2026)
-    INSTR="DIÁRIO de $DATA_BR: resumo do que os dez influenciadores publicaram nos últimos dias (datas no videos.tsv). Vídeo de 2 a 3 min, de 14 a 20 falas, de 280 a 350 palavras no total, cada fala com até 18 palavras. Pelo menos cinco assuntos, um por influenciador sempre que der, o mais forte primeiro, cada um explicado inteiro (contexto, o que ele disse, o que muda pra quem assiste)." ;;
+    INSTR="DIÁRIO de $DATA_BR: resumo do que os dez influenciadores publicaram nos últimos dias (datas no videos.tsv). Vídeo de 2 a 3 min, de 14 a 20 falas, de 280 a 350 palavras no total, cada fala com até 18 palavras. Cinco assuntos como meta (o mínimo vem abaixo), um por influenciador sempre que der, o mais forte primeiro, cada um explicado inteiro (contexto, o que ele disse, o que muda pra quem assiste)." ;;
   semanal) DE=$(d -7); ATE=$(d -1); MAXV=12
     INSTR="SEMANAL (sábado, $DATA_BR): balanço da semana de $(date -d "$DIA -7 day" +%d/%m) a $(date -d "$DIA -1 day" +%d/%m). Vídeo de 2 a 3 min, de 14 a 20 falas, de 280 a 350 palavras, cada fala com até 18 palavras. Resumo dos dez: pelo menos cinco assuntos, um por influenciador sempre que der, cada um explicado inteiro (contexto, o que ele disse, o que muda pra quem assiste). O mais forte primeiro. $AVISO_LONGO"
     INSTR_L="SEMANAL (sábado, $DATA_BR): a semana de $(date -d "$DIA -7 day" +%d/%m) a $(date -d "$DIA -1 day" +%d/%m) explicada. Vídeo de 5,5 a 7 min. Um capítulo por influenciador com assunto forte; mostre divergências entre eles." ;;
@@ -97,8 +97,14 @@ for id in $IDS; do
     || curl -sf -m 30 -o "$ED/img/$id.jpg" "https://i.ytimg.com/vi/$id/hqdefault.jpg" || true
 done
 [ -s "$ED/transcritos.txt" ] || avisar "nenhuma transcrição saiu (download ou Whisper falhou)"
-NT=$(wc -l < "$ED/transcritos.txt"); export MIN_ASSUNTOS=$(( NT < 5 ? NT : 5 ))
-INSTR="$INSTR Mínimo de assuntos nesta edição: $MIN_ASSUNTOS ($NT vídeos transcritos disponíveis)."
+NT=$(wc -l < "$ED/transcritos.txt"); ALVO=$(( NT < 5 ? NT : 5 )); export MIN_ASSUNTOS=$ALVO
+# diário: meta 5, piso 3 quando o dia não rende mais (Nei, 16/12/2026); semanal e domingo seguem em 5
+if [ "$MODO" = diario ]; then
+  export MIN_ASSUNTOS=$(( NT < 3 ? NT : 3 ))
+  INSTR="$INSTR Meta de assuntos nesta edição: $ALVO; mínimo aceito: $MIN_ASSUNTOS ($NT vídeos transcritos disponíveis). Só fique abaixo da meta se não houver outro assunto do período que valha (os demais vídeos são repetição, propaganda ou sem fato forte)."
+else
+  INSTR="$INSTR Mínimo de assuntos nesta edição: $MIN_ASSUNTOS ($NT vídeos transcritos disponíveis)."
+fi
 if [ "$MODO" = diario ]; then
   JA=$(python3 "$RAIZ/auto/usados.py" recentes "$DIA" 7)
   [ -n "$JA" ] && INSTR="$INSTR
@@ -130,14 +136,16 @@ roteirizar "$PROMPT" || avisar "o motor de IA (auto/ia.yaml) falhou ao escrever 
 fi
 [ -f "$ED/SEM_PAUTA.txt" ] && avisar "sem pauta: $(cat "$ED/SEM_PAUTA.txt")" 0
 if ! python3 "$RAIZ/auto/checar.py" "$ED" "$TX" > "$ED/checar.log"; then
-  # Passou de 420 palavras (Nei, 28/11/2026): a correção tira o último assunto (o mais fraco) e aceita 4 assuntos.
+  # Passou de 420 palavras (Nei, 28/11/2026): a correção tira o último assunto (o mais fraco), sem descer do piso.
   CORTE=""
   if grep -q "palavras (curto" "$ED/checar.log"; then
     LONGAS=$(python3 -c 'import json,sys; F=json.load(open(sys.argv[1]))["falas"]; w=lambda f: len(f.get("fala","").split()); print(", ".join("%s=%d" % (f.get("id"), w(f)) for f in sorted(F, key=w, reverse=True)[:6]))' "$ED/roteiro.json" 2>/dev/null)
-    if [ "${MIN_ASSUNTOS:-5}" -ge 5 ]; then
-      export MIN_ASSUNTOS=4
+    NASS=$(python3 -c 'import json,sys; print(sum(1 for f in json.load(open(sys.argv[1]))["falas"] if f.get("assunto")))' "$ED/roteiro.json" 2>/dev/null || echo 0)
+    PISO=${MIN_ASSUNTOS:-5}; [ "$PISO" -ge 5 ] && PISO=4
+    if [ "$NASS" -gt "$PISO" ]; then
+      export MIN_ASSUNTOS=$PISO
       CORTE="
-Passou de 420 palavras. Tire o ÚLTIMO assunto inteiro (o mais fraco, porque o mais forte vem primeiro): as falas dele, a marca \"assunto\" dele, o item dele no sumário e as linhas dele no base.md. Nesta correção bastam 4 assuntos. O total deve ficar entre 280 e 350 palavras, cada fala com até 18 palavras. Falas mais longas agora (id=palavras): $LONGAS."
+Passou de 420 palavras. Tire o ÚLTIMO assunto inteiro (o mais fraco, porque o mais forte vem primeiro): as falas dele, a marca \"assunto\" dele, o item dele no sumário e as linhas dele no base.md. Nesta correção bastam $((NASS - 1)) assuntos. O total deve ficar entre 280 e 350 palavras, cada fala com até 18 palavras. Falas mais longas agora (id=palavras): $LONGAS."
     else
       CORTE="
 Passou de 420 palavras. Encurte as falas para até 18 palavras cada, total entre 280 e 350 palavras, sem tirar assunto. Falas mais longas agora (id=palavras): $LONGAS."

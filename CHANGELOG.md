@@ -1,3 +1,7 @@
+## 16/12/2026 — Diário aceita 3 assuntos
+
+Meta continua em 5 assuntos; o diário aceita 3 quando o período não rende outro. Semanal e domingo seguem em 5. O corte por excesso de palavras passa a usar a contagem real de assuntos. Conferido com `bash -n` e `checar.py` na edição de 16/12 (3 assuntos: passa com mínimo 3, reprova com 4), sem rodar avatar, render ou publicação.
+
 ## 17/11/2026 — Trava de cota
 
 `auto/ia_motor.py` atualizado para o executor do r7ex 1.7.6: recusa estruturada de cota do Claude grava o horário de volta em `~/.local/state/enginebridge/state.sqlite` e as chamadas seguintes falham na hora, sem abrir o programa (`python3 auto/ia_motor.py cota ver|liberar`). Chamadas automáticas do Claude sem sessão no disco. Codex (motor atual dos roteiros) ainda sem trava automática. Sem reserva configurada: o motor continua o de cada etapa. Testes do roteiro e dois contratos novos passaram.

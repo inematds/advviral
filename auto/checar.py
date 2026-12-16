@@ -50,8 +50,8 @@ for l in linhas:
         if not all(n(p) in alvo for p in partes):
             erros.append(f"base.md: trecho NÃO está no transcript de {vid}: \"{tr[:80]}\"")
 
-# curto = resumo dos dez com pelo menos 5 assuntos (Nei, 13/10/2026): conta os vídeos distintos do base.md.
-# MIN_ASSUNTOS vem do rodar.sh (menor só quando o período teve menos vídeos transcritos).
+# curto = resumo dos dez, meta de 5 assuntos (Nei, 13/10/2026): conta os vídeos distintos do base.md.
+# MIN_ASSUNTOS vem do rodar.sh: diário aceita 3 (Nei, 16/12/2026); semanal e domingo 5; menos só com menos vídeos.
 if not LONGO:
     vids = {v for l in linhas for v in re.findall(r"[\w-]{11}", l) if v in ids}
     MIN_ASS = int(os.environ.get("MIN_ASSUNTOS", "5"))

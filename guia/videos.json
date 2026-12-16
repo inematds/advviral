@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "GcaIxzAMmrQ",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "Ônibus entre estados com pelo menos 50% de desconto: quem tem direito?",
+   "data": "2026-12-16",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "tQoDTjltbbA",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -88,16 +98,6 @@
    "idioma": "pt",
    "titulo": "Pagou mais de R$ 18 mil e ainda devia: o caso do cartão",
    "data": "2026-12-08",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "RiPZDvw9LFk",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Dívidas de consumo: quando o plano pode dar 180 dias de carência?",
-   "data": "2026-12-07",
    "canal": "",
    "fonte": "auto"
   }

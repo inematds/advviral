@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "LD5AXrnjM9I",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "Aluguel acima de R$ 240 mil muda o quê no imposto?",
+   "data": "2026-12-17",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "GcaIxzAMmrQ",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -88,16 +98,6 @@
    "idioma": "pt",
    "titulo": "Pagar o mínimo por 3 meses pode reduzir o limite do cartão?",
    "data": "2026-12-09",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "F0a33b17wPs",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Pagou mais de R$ 18 mil e ainda devia: o caso do cartão",
-   "data": "2026-12-08",
    "canal": "",
    "fonte": "auto"
   }

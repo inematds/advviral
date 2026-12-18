@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "l4dEB8UOHe4",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "Salário mínimo de R$ 1.743? Veja quanto seria o desconto",
+   "data": "2026-12-18",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "LD5AXrnjM9I",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -88,16 +98,6 @@
    "idioma": "pt",
    "titulo": "Receita: quem pode ter até 50% de desconto na dívida?",
    "data": "2026-12-10",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "1MIQEpzndR8",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Pagar o mínimo por 3 meses pode reduzir o limite do cartão?",
-   "data": "2026-12-09",
    "canal": "",
    "fonte": "auto"
   }

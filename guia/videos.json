@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "6NMAfqu4whc",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "WhatsApp bloqueado: o caso da clínica com indenização de R$ 25 mil",
+   "data": "2026-12-22",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "i_7AzfseFr8",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -87,16 +97,6 @@
    "formato": "16:9",
    "idioma": "pt",
    "titulo": "Dívida no Serasa após 5 anos? A semana explicada",
-   "data": "2026-12-15",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "XA4-86EuXWw",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Apartamento na planta: quando a Justiça fixou devolução de 75%",
    "data": "2026-12-15",
    "canal": "",
    "fonte": "auto"

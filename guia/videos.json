@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "QQGW7XMxl2o",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "Salário mínimo de R$ 1.743: quando cai e mais 4 direitos da semana",
+   "data": "2026-12-26",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "WlzB0kQ1fYk",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -88,16 +98,6 @@
    "idioma": "pt",
    "titulo": "Aluguel acima de R$ 240 mil muda o quê no imposto?",
    "data": "2026-12-17",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "GcaIxzAMmrQ",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Ônibus entre estados com pelo menos 50% de desconto: quem tem direito?",
-   "data": "2026-12-16",
    "canal": "",
    "fonte": "auto"
   }

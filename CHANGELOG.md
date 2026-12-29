@@ -1,3 +1,7 @@
+## 29/12/2026 — Download pelo Python do inemavox
+
+`coleta/transcrever.sh` baixa o áudio com `~/projetos/inemavox/venv/bin/python` (sem ele, ou sem permissão de execução, usa o `python3` e avisa no log). O Python do sistema tem yt-dlp de agosto: em 29/12, três vídeos testados (advviral, saudeviral e finviral) falharam nele e baixaram no do inemavox. Conferido com o vídeo que falhou em 29/12: baixou e transcreveu. Edição do dia não refeita, nada publicado.
+
 ## 16/12/2026 — Diário aceita 3 assuntos
 
 Meta continua em 5 assuntos; o diário aceita 3 quando o período não rende outro. Semanal e domingo seguem em 5. O corte por excesso de palavras passa a usar a contagem real de assuntos. Conferido com `bash -n` e `checar.py` na edição de 16/12 (3 assuntos: passa com mínimo 3, reprova com 4), sem rodar avatar, render ou publicação.

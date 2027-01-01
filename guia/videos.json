@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "rij5fnsFgLQ",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "PIS 2027: 25 milhões têm direito. Você é um deles?",
+   "data": "2027-01-01",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "Mg3mbemHtPM",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -88,16 +98,6 @@
    "idioma": "pt",
    "titulo": "50% no ônibus entre estados? A semana explicada",
    "data": "2026-12-21",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "Zwbsh7zjHLk",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Salário mínimo de R$ 1.743? O que muda na contribuição do MEI",
-   "data": "2026-12-20",
    "canal": "",
    "fonte": "auto"
   }
